@@ -59,6 +59,17 @@ Get-NetTCPConnection -LocalPort 7279 -ErrorAction SilentlyContinue
 - **Monitor** `CITRIX.exe` crashes, the `Citrix Licensing` service, and port 7279.
 - Restart the service if 7279 is left down.
 
+## Official release notes
+
+Citrix's 57100 release notes do **not** mention this DoS:
+
+- What's new: **Apache 2.4.71** and **OpenSSL 1.1.1zj**
+- Fixed issues: **“There are no fixed issues in this build.”**
+- No separate Citrix security bulletin or CVE found as of 2026-12-11.
+
+Links: [What's new](https://docs.citrix.com/us/en/licensing/current-release/whats-new.html) ·
+[Fixed issues](https://docs.citrix.com/us/en/licensing/current-release/whats-new/fixed-issues.html)
+
 ## Timeline
 
 | Date | Event |
@@ -66,7 +77,7 @@ Get-NetTCPConnection -LocalPort 7279 -ErrorAction SilentlyContinue
 | 2026-11-02 | PoC prepared/tested |
 | 2026-11-05 | Reported to Citrix |
 | 2026-12-08 | Fixed in 11.17.2.0 Build 57100 |
-| 2026-12-11 | Public advisory; no vendor acknowledgment or credit |
+| 2026-12-11 | Public advisory; official 57100 notes list no fixed issues; no vendor acknowledgment or credit |
 
 No CVE was assigned as of publication.
 

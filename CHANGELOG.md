@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-11
+
+- Added official 57100 release-note findings: only Apache 2.4.71/OpenSSL 1.1.1zj; “There are no fixed
+  issues in this build.” No DoS/security mention.
+
 ## 1.0.1 — 2026-12-11
 
 - Recorded disclosure timeline: reported **2026-11-05**, fixed **2026-12-08**.
