@@ -1,0 +1,29 @@
+# Logs and packet captures
+*.log
+*.pcap
+*.pcapng
+*.etl
+
+# Archives and temporary output
+*.zip
+*.7z
+*.tar.gz
+captures/
+output/
+tmp/
+*.tmp
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local binaries / build products
+bin/
+obj/
+*.exe
+*.dll
