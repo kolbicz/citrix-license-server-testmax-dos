@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 — 2026-12-11
+
+- Clarified that the vendor daemon is the FlexNet legacy/checkout path; pure LAS uses no
+  check-in/check-out and may not depend on it for entitlement.
+
 ## 1.0.2 — 2026-12-11
 
 - Added official 57100 release-note findings: only Apache 2.4.71/OpenSSL 1.1.1zj; “There are no fixed

@@ -47,7 +47,9 @@ Exact bytes are in [`poc/citrix_testmax_dos.ps1`](../poc/citrix_testmax_dos.ps1)
 
 - `CITRIX.exe` crashes (Windows Application log may name `vdxudlic.dll`).
 - TCP/7279 stops accepting connections.
-- New license checkouts fail; existing sessions may continue for a grace period.
+- **Legacy/file-based** license checkouts fail; existing sessions may continue for a grace period.
+- **Pure LAS** does not use license check-in/check-out, so it may not depend on the vendor daemon for
+  entitlement. Mixed LAS + legacy deployments still use it for the legacy clients.
 - **DoS only** — no code execution, confidentiality, or integrity impact was demonstrated.
 
 ## Limitations

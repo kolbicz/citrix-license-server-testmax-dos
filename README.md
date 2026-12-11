@@ -8,11 +8,11 @@ Repeating the request keeps licensing down until the `Citrix Licensing` service 
 
 | | |
 |---|---|
-| **Affected** | Citrix License Server for Windows before **11.17.2.0 Build 57100** |
+| **Affected** | Citrix License Server for Windows before **11.17.2.0 Build 57100**, when using the FlexNet vendor daemon (`CITRIX.exe`) for legacy/file-based checkout or mixed LAS + legacy licensing |
 | **Fixed in** | **11.17.2.0 Build 57100**, released **2026-12-08** |
 | **Reported** | **2026-11-05** |
 | **Public** | 2026-12-11 |
-| **Severity** | **7.5 High** — `AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` (requires TCP/7279 access) |
+| **Severity** | **7.5 High** — `AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` (requires TCP/7279 access and legacy/checkout use) |
 | **CWE** | CWE-787 / CWE-400 |
 | **CVE** | None assigned as of 2026-12-11 |
 | **Credit** | Christoph Kolbicz — no vendor acknowledgment or credit |
@@ -24,6 +24,11 @@ Repeating the request keeps licensing down until the `Citrix Licensing` service 
 3. One request is a transient crash. Repeated requests exhaust `lmgrd`'s vendor-daemon restart budget, leaving
    TCP/7279 down until the service is restarted.
 4. Impact is **denial of service**. No code execution was demonstrated.
+
+**LAS note:** Citrix’s LAS documentation says LAS removes license check-in/check-out and provides unlimited
+capacity for the entitlement period. The vendor daemon is the FlexNet checkout process, so **pure LAS
+deployments may not depend on it for entitlement**; legacy/file-based and mixed deployments do. Validate the
+licensing mode before treating a vendor-daemon crash as a licensing outage.
 
 Only Windows was tested. Linux/other License Server platforms are not claimed affected.
 
